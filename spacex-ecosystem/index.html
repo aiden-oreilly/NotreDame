@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpaceX Ecosystem Command Center</title>
+<meta name="description" content="A portfolio analytics dashboard for SpaceX and four public companies connected to it, with Monte Carlo risk, an efficient frontier, a valuation lab, and stress tests. Built by Aiden O'Reilly.">
+<meta name="author" content="Aiden O'Reilly">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -227,6 +229,7 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
 .toast.on{opacity:1;transform:translateX(-50%)}
 .disc{font-size:12px;color:var(--faint);border:1px dashed var(--line-2);border-radius:10px;padding:10px 12px;margin-top:14px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}.card.lift.in{animation:none}.tape .in{animation:none}}
+.no-ai [data-ai]{display:none!important}
 </style>
 </head>
 <body>
@@ -237,7 +240,7 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
   <div class="nav">
     <div class="logo"><span class="gem"></span>Ecosystem Command</div>
     <nav id="topnav">
-      <a href="#overview">Book</a><a href="#insights">Insights</a><a href="#analyst">Analyst</a><a href="#exposure">3D</a><a href="#valuation">Valuation</a><a href="#risk">Risk</a><a href="#frontier">Frontier</a><a href="#scenarios">Scenarios</a>
+      <a href="#overview">Book</a><a href="#insights">Insights</a><a href="#analyst" data-ai>Analyst</a><a href="#exposure">3D</a><a href="#valuation">Valuation</a><a href="#risk">Risk</a><a href="#frontier">Frontier</a><a href="#scenarios">Scenarios</a>
     </nav>
     <div class="spacer"></div>
     <div class="live"><i id="liveDot"></i><span id="asOf">snapshot loading</span></div>
@@ -254,7 +257,7 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
       <div class="eyebrow">SpaceX ecosystem · SPCX · TMUS · STM · GOOGL · RKLB</div>
       <h1>SpaceX and its public-market ecosystem, priced, stressed and explained.</h1>
       <p class="lead">A command center for SpaceX and four public companies tied to it: a carrier partner (T-Mobile), a chip supplier (STMicroelectronics), a long-time shareholder (Alphabet) and a launch peer (Rocket Lab). Prices come from a stored market snapshot; the positions are samples you can edit; every model below re-prices as you move.</p>
-      <div class="cta"><a class="btn primary" href="#analyst">Ask the analyst</a><a class="btn" href="#insights">Read today's insights</a></div>
+      <div class="cta"><a class="btn primary" href="#analyst" data-ai>Ask the analyst</a><a class="btn" id="insBtn" href="#insights">Read the insights</a></div>
     </div>
     <div class="ticker">
       <div class="t"><div class="l">Portfolio value</div><div class="v" id="hVal">$0</div><div class="d" id="hValD">today</div></div>
@@ -268,7 +271,7 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
 <section class="block" id="overview">
   <div class="wrap">
     <div class="sechead">
-      <div><div class="eyebrow">01 · The book</div><h2>Positions, live</h2><p>Edit shares and cost basis in the table. Everything else on the page recomputes. The owner's entries save to the page's database; anyone else's stay in their own browser.</p></div>
+      <div><div class="eyebrow">01 · The book</div><h2>Positions</h2><p>Edit shares and cost basis in the table. Everything else on the page recomputes. Your edits are saved in this browser.</p></div>
       <div class="right"><span class="pill" id="saveState">positions: local</span></div>
     </div>
     <div class="grid g5" style="margin-bottom:16px" id="kpis"></div>
@@ -311,7 +314,7 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
 </section>
 
 <!-- ANALYST -->
-<section class="block" id="analyst">
+<section class="block" id="analyst" data-ai>
   <div class="wrap">
     <div class="sechead">
       <div><div class="eyebrow">03 · Analyst desk</div><h2>Ask anything about the five</h2><p>The analyst reads the current snapshot, the news, and your positions, then answers in place. First question asks for your permission to use Claude from this page.</p></div>
@@ -328,8 +331,8 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
         <div class="stat"><span>Snapshot source</span><span>Claude research</span></div>
         <div class="stat"><span>Last refresh</span><span id="refAsOf">—</span></div>
         <div class="stat"><span>Your positions</span><span id="refPos">local</span></div>
-        <div class="stat"><span>In-page analyst</span><span id="refAi">checking</span></div>
-        <p style="color:var(--muted);font-size:13px;margin-top:14px">To refresh between snapshots, ask Claude in chat: "refresh the ecosystem snapshot." Each refresh re-researches all five names and rewrites the notes.</p>
+        <div class="stat" data-ai><span>In-page analyst</span><span id="refAi">checking</span></div>
+        <p data-ai style="color:var(--muted);font-size:13px;margin-top:14px">To refresh between snapshots, ask Claude in chat: "refresh the ecosystem snapshot." Each refresh re-researches all five names and rewrites the notes.</p>
       </div>
     </div>
   </div>
@@ -458,10 +461,10 @@ footer{padding:40px var(--gutter);color:var(--faint);font-size:12.5px;display:fl
 </section>
 
 <section class="block"><div class="wrap"><div class="strip">
-  <div class="f"><div class="ic">◈</div><h3>Snapshot driven</h3><p>Prices, news and insights come from a research snapshot stored with the page, refreshed by Claude.</p></div>
-  <div class="f"><div class="ic">◉</div><h3>Your book, your data</h3><p>Share counts and cost basis are yours. The owner's save to the page, visitors keep theirs locally.</p></div>
+  <div class="f"><div class="ic">◈</div><h3>Snapshot driven</h3><p>Prices, news and insights come from a saved research snapshot, dated per company.</p></div>
+  <div class="f"><div class="ic">◉</div><h3>Your book, your data</h3><p>Share counts and cost basis are yours to edit, and they are saved in your browser.</p></div>
   <div class="f"><div class="ic">◆</div><h3>Models in the browser</h3><p>DCF, Monte Carlo, frontier and stress tests all run locally in under a frame.</p></div>
-  <div class="f"><div class="ic">◇</div><h3>Analyst on call</h3><p>Ask a question and Claude answers from the same snapshot the charts use.</p></div>
+  <div class="f" data-ai><div class="ic">◇</div><h3>Analyst on call</h3><p>Ask a question and Claude answers from the same snapshot the charts use.</p></div>
 </div></div></section>
 
 <footer><div>SpaceX Ecosystem Command Center · Built by Aiden O'Reilly · Information and education only, not investment advice. Sample positions. Volatilities, correlations and valuation inputs are assumptions. Quotes as of the dates shown per name.</div><div class="mono">Build 2026.11 · rendered <span id="renderMs">—</span> ms</div></footer>
@@ -759,8 +762,12 @@ function refreshBook(full=true){renderHero();renderKpis();renderTable();drawDonu
 function boot(){try{const p=JSON.parse(localStorage.getItem('sxe_pos'));if(p&&p.SPCX&&p.TMUS)POS=p}catch(e){}
   renderTape();renderHero();renderKpis();renderTable();drawDonut();drawHist();renderInsights();loadDcf();renderDcf();buildEf();renderEf();renderScen();setTimeout(runMc,900);document.getElementById('renderMs').textContent=(performance.now()-t0).toFixed(0);
   lightUp()}
+/* Standalone hosting (no Claude on the page): hide the analyst entry points and keep section numbers continuous. */
+function standalone(){document.documentElement.classList.add('no-ai');document.getElementById('insBtn').classList.add('primary');
+  let n=0;document.querySelectorAll('section:not([data-ai]) .eyebrow').forEach(e=>{const m=e.textContent.match(/^\d\d( · .*)$/);if(m){n++;e.textContent=String(n).padStart(2,'0')+m[1]}});
+  const i=CMDS.findIndex(c=>c.t==='Go to Analyst desk');if(i>=0)CMDS.splice(i,1)}
 async function lightUp(){
-  if(!window.claude||!claude.use){document.getElementById('refAi').textContent='unavailable here';return}
+  if(!window.claude||!claude.use){standalone();return}
   try{user=await claude.use('user');if(user){const lvl=await user.level().catch(()=>null);isOwner=lvl==='owner'||lvl==='admin'}}catch(e){}
   try{db=await claude.use('db')}catch(e){db=null}
   if(db){try{const snap=await db.doc('market/snapshot').get();if(snap&&snap.quotes){SNAP=snap;refreshBook(true);loadDcf();renderDcf();buildEf();renderEf();toast('Snapshot loaded: '+new Date(SNAP.asOf).toLocaleDateString())}}catch(e){}
@@ -768,7 +775,8 @@ async function lightUp(){
     if(isOwner){try{const p=await db.doc('portfolio/positions').get();if(p&&p.pos){POS=p.pos;refreshBook(false)}document.getElementById('saveState').textContent='positions: saved to page';document.getElementById('refPos').textContent='saved to page'}catch(e){}}
     try{db.doc('market/snapshot').onSnapshot(s=>{if(s&&s.quotes&&s.asOf!==SNAP.asOf){SNAP=s;refreshBook(true);toast('Snapshot updated')}})}catch(e){}}
   try{sample=await claude.use('sample')}catch(e){sample=null}
-  document.getElementById('refAi').textContent=sample?'ready':'unavailable here'}
+  if(!sample){standalone();return}
+  document.getElementById('refAi').textContent='ready'}
 addEventListener('load',boot);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{renderKpis();drawDonut();drawHist();drawEf();drawWf();renderDcf()},150)});
 </script>
